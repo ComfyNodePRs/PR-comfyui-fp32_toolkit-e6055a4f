@@ -1,10 +1,10 @@
 name: Publish to Comfy registry
-
 on:
   workflow_dispatch:
   push:
     branches:
       - main
+      - master
     paths:
       - "pyproject.toml"
 
@@ -19,9 +19,10 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+        with:
+          submodules: true
       - name: Publish Custom Node
         uses: Comfy-Org/publish-node-action@v1
         with:
-          # Create a key at https://registry.comfy.org (publisher "marduk191" -> API keys)
-          # and save it as the repository secret REGISTRY_ACCESS_TOKEN.
+          ## Add your own personal access token to your Github Repository secrets and reference it here.
           personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
